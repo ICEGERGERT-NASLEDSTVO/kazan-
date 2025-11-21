@@ -1,0 +1,105 @@
+// Переменные
+$primary-color: #e74c3c;
+$secondary-color: #2c3e50;
+$font-stack: 'Roboto', sans-serif;
+$spacing-unit: 1rem;
+
+// Миксины
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-style {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: $primary-color;
+  color: white;
+  cursor: pointer;
+  &:hover { background: darken($primary-color, 10%); }
+}
+
+// Базовые стили
+body {
+  font-family: $font-stack;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+}
+
+header {
+  background: $secondary-color;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  @include flex-center;
+}
+
+nav {
+  background: #34495e;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    li {
+      margin: 0;
+      a {
+        display: block;
+        color: white;
+        padding: 0.8rem 1.2rem;
+        text-decoration: none;
+        &:hover { background: lighten($secondary-color, 10%); }
+      }
+    }
+  }
+}
+
+main {
+  padding: $spacing-unit;
+  section {
+    margin-bottom: 2rem;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  figure {
+    text-align: center;
+    img { width: 100%; height: auto; border-radius: 8px; }
+  }
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  label { display: block; margin-top: 1rem; }
+  input, textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  button { @include button-style; margin-top: 1rem; }
+}
+
+footer {
+  background: $secondary-color;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+// Адаптивность
+@media (max-width: 600px) {
+  nav ul { flex-direction: column; }
+  .hero { grid-template-columns: 1fr; }
+}
